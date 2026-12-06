@@ -2,7 +2,7 @@
   "name": "pomidorqa-course-tests",
   "version": "1.0.0",
   "private": true,
-  "description": "Официальный репозиторий марафона «Автоматизация на Playwright + TypeScript» — эталонные тесты PomidorQA (aiqa.su/pomidorqa) для чтения на уроках и площадка для домашних заданий студентов",
+  "description": "Личный учебный проект Виктории Трофимовой по автоматизации тестирования PomidorQA: E2E-, API- и unit-тесты на TypeScript и Playwright, CI в GitHub Actions",
   "scripts": {
     "test": "playwright test",
     "test:unit": "playwright test --project=unit",
