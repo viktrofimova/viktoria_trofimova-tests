@@ -2,7 +2,7 @@
   "name": "pomidorqa-course-tests",
   "version": "1.0.0",
   "private": true,
-  "description": "Личный учебный проект Виктории Трофимовой по автоматизации тестирования PomidorQA: E2E-, API- и unit-тесты на TypeScript и Playwright, CI в GitHub Actions",
+  "description": "Веб-сервис для QA/IT-специалистов: поиск участников по навыкам и бронирование 25-минутных встреч",
   "scripts": {
     "test": "playwright test",
     "test:unit": "playwright test --project=unit",
