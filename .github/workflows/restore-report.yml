@@ -1,0 +1,37 @@
+name: Restore Playwright report
+run-name: Restore GitHub Pages from CI run 24
+
+on: workflow_dispatch
+
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Verify the original report from CI run 24 (47684257302)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16002366654/zip" > report.zip
+          echo "0fa581b175dbbbbaa8d59b04b59c2f3dd9f55eae1ba13069cdc8b6a2de6e620f  report.zip" | sha256sum --check
+          unzip -q report.zip index.html results.json -d report
+          test -s report/index.html
+          jq -e '.stats | .expected == 51 and .unexpected == 0 and .flaky == 0 and .skipped == 0' report/results.json
+          sha256sum report/index.html report/results.json
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: report
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
